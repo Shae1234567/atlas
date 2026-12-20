@@ -8,12 +8,13 @@ export const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(
 // Every screen opens saved data through this. Saved text that can't be read (or loses workouts on reading) is copied to tide-broken
 // before any save can overwrite it. A workout left open on an earlier day goes into the log (dropped if no sets), so today starts clean.
 // shortcut: "earlier day" is the calendar date, so a workout run past midnight closes on reload; fine unless he trains that late
-// An untouched split v4 plan moves to v5 once; a plan you edited stays as it is.
+// An untouched older default plan (v4, or v5 with crunches on upper days) moves to the current one; a plan you edited stays as it is.
+const V5A = 'Mon Upper body ip3 cl3 sp2 cr2 wp2 pd2 rf2 pc2 oe2 hc2 tp2 wf2 cc2|Tue Legs sj3 bs4 rd3 nh2 le3 lc3 ca4 cp2|Wed Upper body ip3 cl3 sp2 cr2 wp2 pd2 rf2 pc2 oe2 hc2 tp2 wf2 cc2|Fri Upper body ip3 cl3 sp2 cr2 wp2 pd2 rf2 pc2 oe2 hc2 tp2 wf2 cc2';
 const V4KEY = 'Mon Upper A ip4 cl3 cg3 rf3 oe3+bc3 wc2+cc3|Tue Legs sj3 bs4 rd3 nh2 le3+lc3 ca4+cp2|Wed Upper B sp3 ml4 wp3 cr3 pd3 oe3+pc3 kr3|Fri Upper C fp3 cl3 sr3 wp3 rf3+cc3 ic3+oe3';
 export const planKey = p => p.map(d => `${d.day} ${d.name} ${d.lifts.map((l, i) => (i ? (l.pair ? '+' : ' ') : '') + l.id + l.sets).join('')}`).join('|');
 export const openDB = (store = globalThis.localStorage, now = new Date()) => { const raw = store?.tide || '', db = raw ? readBackup(raw) : null; let n = 0; try { n = Math.min(3000, JSON.parse(raw).log?.length || 0); } catch {}
   if (raw && (!db || db.log.length < n) && !store['tide-broken']) store['tide-broken'] = raw;
-  const S = db || fresh(); if (planKey(S.plan) === V4KEY) S.plan = fresh().plan; if (S.cur && S.cur.date !== iso(now)) { if (S.cur.lifts.some(l => l.sets.some(Boolean))) S.log.push(S.cur); S.cur = null; } globalThis.navigator?.storage?.persist?.().catch(() => {}); return S; };
+  const S = db || fresh(); if ([V4KEY, V5A].includes(planKey(S.plan))) S.plan = fresh().plan; if (S.cur && S.cur.date !== iso(now)) { if (S.cur.lifts.some(l => l.sets.some(Boolean))) S.log.push(S.cur); S.cur = null; } globalThis.navigator?.storage?.persist?.().catch(() => {}); return S; };
 export const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 export const monday = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
 export const e1 = (w, r) => w * (1 + r / 30); // Epley estimate of a one-rep best

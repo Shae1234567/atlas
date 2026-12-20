@@ -33,9 +33,9 @@ export const LIFTS = {
   wf: L('Wrist curl, palms up', 12, 20, ['forearms'], [], 15, 2.5, ['Forearms on a bench, palms up', 'Let the bar roll to your fingers', 'Curl your wrists all the way up'], 'Lifting your forearms off the bench'),
   kr: L('Hanging knee raise', 8, 15, ['abs'], [], 0, 0, ['Hang still', 'Curl your hips up', 'Lower slowly'], 'Swinging'),
 };
-// Split v5 (docs/plan-split-v5.md, checked by tests/split.mjs): one upper day 3x a week, straight sets.
+// Split v5 (docs/plan-split-v5.md, checked by tests/split.mjs): one upper day 3x a week, straight sets. Abs live on leg day.
 // A + would join a pair (one set of each back to back, then one rest); v5 has none.
-export const V5 = { Mon: 'ip3 cl3 sp2 cr2 wp2 pd2 rf2 pc2 oe2 hc2 tp2 wf2 cc2', Tue: 'sj3 bs4 rd3 nh2 le3 lc3 ca4 cp2' };
+export const V5 = { Mon: 'ip3 cl3 sp2 cr2 wp2 pd2 rf2 pc2 oe2 hc2 tp2 wf2', Tue: 'sj3 bs4 rd3 nh2 le3 lc3 ca4 cp2 cc2' };
 export const PLAN = [
   { day: 'Mon', name: 'Upper body', lifts: V5.Mon },
   { day: 'Tue', name: 'Legs', lifts: V5.Tue },

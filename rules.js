@@ -4,7 +4,7 @@ import { LIFTS, MUSCLE } from './data.js';
 
 // Rest seconds after each set (split v4 prescription). Lifts done one side at a time take twice as long.
 export const REST = { hc: 90, wf: 90, ip: 120, dp: 150, fp: 120, sp: 120, cg: 120, wp: 120, cr: 120, sr: 120, cl: 90, ml: 90, rf: 90, pd: 90, oe: 90, tp: 90, bc: 90, pc: 90, ic: 90, wc: 75, cc: 90, kr: 75, sj: 120, pj: 60, bs: 120, rd: 150, le: 90, nh: 150, lc: 90, ca: 90, cp: 60 };
-const ONE_SIDE = new Set(['bs', 'cp']), LEGS = ['quads', 'hamstrings', 'glutes', 'calves', 'adductors'], UPPER = ['chest', 'lats', 'upperBack', 'delts_side', 'delts_rear', 'biceps', 'triceps', 'abs'];
+const ONE_SIDE = new Set(['bs', 'cp']), LEGS = ['quads', 'hamstrings', 'glutes', 'calves', 'adductors'], UPPER = ['chest', 'lats', 'upperBack', 'delts_side', 'delts_rear', 'biceps', 'triceps']; // abs train once, on leg day (owner's call)
 export const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], BEFORE = { Sat: 'Fri', Sun: 'Sat' };
 export const RULES = [['size', '13 lifts or fewer a day'], ['time', '90 min or less a day'], ['twice', 'Every upper muscle 2+ days a week'], ['perday', '11 sets max per muscle a day'], ['game', 'No legs the day before a game'], ['delts', 'Side delts in the first 2 lifts of upper days'], ['volume', 'Enough weekly sets for chest, lats, side delts and arms']];
 
