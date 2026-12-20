@@ -41,3 +41,16 @@ addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => { const h
 
 // Offline: the saved-copy worker runs on the real web address; on this computer only with ?sw, so edits show at once
 if ('serviceWorker' in navigator && (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || P.has('sw'))) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// Folds: a .fold box opens and shuts from its title row (tap, Enter or Space); every screen opens with them shut
+{ const ph = $('.ph'), fold = () => $$('.fold>.hd:not([role])').forEach(h => { h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', h.parentElement.classList.contains('open')); h.insertAdjacentHTML('beforeend', '<svg class="cv" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 3l4 4-4 4"/></svg>'); }),
+    flip = h => { const b = h.parentElement; b.classList.toggle('open'); h.setAttribute('aria-expanded', b.classList.contains('open')); };
+  if (ph) { fold(); new MutationObserver(fold).observe(ph, { childList: true, subtree: true });
+    ph.addEventListener('click', e => { const h = e.target.closest('.fold>.hd'); if (h && !e.target.closest('button, a, input')) flip(h); });
+    ph.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.fold>.hd')) { e.preventDefault(); flip(e.target); } });
+    // Swipe between the 5 screens in bar order (not on the workout screen); drags that start on a chart, the rain or the figure stay theirs
+    const ORDER = ['today.html', 'body.html', 'log.html', 'progress.html', 'plan.html'], at = ORDER.indexOf(location.pathname.split('/').pop() || 'today.html');
+    let sx = null, sy = 0, st = 0;
+    if (at >= 0) { ph.addEventListener('touchstart', e => { const t = e.touches[0], tg = e.target; sx = e.touches.length === 1 && !tg.closest('canvas, input, textarea, select') && !(tg.closest('svg') && !tg.closest('button, nav, .hd')) ? t.clientX : null; sy = t.clientY; st = e.timeStamp; }, { passive: true });
+      ph.addEventListener('touchend', e => { if (sx === null) return; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy) && e.timeStamp - st < 700 && ORDER[at + (dx < 0 ? 1 : -1)]) go(ORDER[at + (dx < 0 ? 1 : -1)]); }, { passive: true }); } } }
