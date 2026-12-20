@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#060404"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Atlas"><title>Atlas: features</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link href="https://api.fontshare.com/v2/css?f[]=switzer@600&display=swap" rel="stylesheet">
+<style>
+:root{--r:#ff5a43;--ink:#f3eeea;--m:#a59d98;--l:#3a2d2a;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box;margin:0}body{background:#060404;color:var(--ink);font:400 15px/1.45 Archivo,sans-serif;padding:32px 20px 48px}main{max-width:900px;margin:auto}
+h1,h2{font-family:Switzer,Archivo,sans-serif;font-weight:600;letter-spacing:-.03em}h1{font-size:40px;line-height:1.1}h2{font-size:26px;line-height:1.1}
+.k{display:flex;flex-wrap:wrap;gap:8px 24px;margin:16px 0 24px;color:#cdc5c0}.k span{display:flex;align-items:center;gap:8px}i{width:14px;height:14px;border:1px solid #8d6a61;flex:none}.d i{background:var(--r);border-color:var(--r)}em{font:400 12px var(--mono);color:var(--r)}
+section{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:18px 0 12px;border-top:1px solid var(--l)}
+ul{list-style:none;padding:0}li{display:grid;grid-template-columns:14px 168px 1fr;gap:12px;align-items:center;padding:7px 0}li b{font:500 14px/20px var(--mono)}li span{color:#cdc5c0}
+.no{border-top:1px solid var(--l);padding-top:16px;color:var(--m)}a{color:#ff9a88}
+@media(max-width:640px){section{grid-template-columns:1fr;gap:8px}li{grid-template-columns:14px 1fr}li span{grid-column:2}}
+</style></head><body><main><h1>Every feature has a job</h1>
+<div class="k"><span class="d"><i></i>Already drawn</span><span><i></i>Still to add</span><span><em>L</em>Liftoff has it too</span></div><div id="out"></div>
+<p class="no">Cut, because they don't make you better: ranks, streaks, quests, the shop, friends, calories, extra sets and blank notes.</p><p style="margin-top:20px"><a href="today.html">Back to Upper A</a></p></main>
+<script type="module">
+// + in front: already drawn. L at the end: Liftoff has it too. Then the job it does.
+const F = { 'Lift more each time': { '+Last time L': 'Shows the exact number you have to beat.', '+Next target': 'Top reps on every set? It adds weight for you.', '+Rest timer': 'Long enough that your next set is strong.', 'Stuck warning': 'No progress in 3 workouts? One thing to change.', 'Warm-up sets L': 'Light sets first, so the heavy ones go better.', 'How to do it L': 'Three cues, so the right muscle does the work.', 'Seat settings': 'Same machine setup every time, so numbers are fair.', 'Lift charts L': 'Proof that each lift is going up, or not.' },
+  'Grow every muscle': { 'Muscle map L': 'Shows which muscles still need sets this week.', 'Swap a lift': 'Machine taken? Get one for the same muscle.', 'Change the split L': 'Warns you if a muscle drops under twice a week.' },
+  'Get to 120 lb': { '+Weight line': 'How far you are from 120, at a glance.', 'Weekly weigh-in': 'One number, once a week.', 'Eat more nudge': 'Weight flat for 2 weeks? It tells you.' },
+  'Never miss a week': { 'Missed a day': 'Slides your week over, so no workout is lost.', 'Soccer days': 'Keeps hard leg work away from games.', 'Calendar': 'See every workout, and the gaps.', 'Always saved': 'Works with no internet, with a backup file.' } };
+document.querySelector('#out').innerHTML = Object.entries(F).map(([g, v]) => `<section><h2>${g}</h2><ul>${Object.entries(v).map(([f, job]) => `<li${f[0] === '+' ? ' class="d"' : ''}><i role="img" aria-label="${f[0] === '+' ? 'Already drawn' : 'Still to add'}"></i><b>${f.replace('+', '').replace(/ L$/, ' <em title="Liftoff has it too">L</em>')}</b><span>${job}</span></li>`).join('')}</ul></section>`).join('');
+</script></body></html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#060404"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Atlas"><title>Atlas: Progress</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@600&display=swap" rel="stylesheet"><link href="https://api.fontshare.com/v2/css?f[]=sentient@401&display=swap" rel="stylesheet">
+<link href="ui.css" rel="stylesheet">
+<style>
+.scr{inset:0 0 72px;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}.scr::-webkit-scrollbar{display:none}.in{position:relative;padding:0 20px 28px}
+#art{position:absolute;left:0;right:0;top:0;height:320px;background:url(art/hercules.webp) 50% 30%/cover;opacity:.1;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);pointer-events:none}
+.top{position:relative;height:52px;display:flex;justify-content:space-between;align-items:center;font:500 13px var(--mono)}.top span{color:var(--s);font-weight:400}
+.tt{position:relative;margin:28px 0 16px}h1{font:600 50px/50px Switzer,sans-serif;letter-spacing:-.04em;word-spacing:.07em;white-space:nowrap}h1 em{font-family:Sentient;font-weight:400;font-style:italic;color:var(--r);letter-spacing:-.02em;line-height:0}
+.box{position:relative;border:1px solid var(--l);background:#090605;margin-top:12px}.box:before,.box:after{content:"";position:absolute;width:9px;height:9px;border:solid var(--r);border-width:1px 0 0 1px;top:-1px;left:-1px;pointer-events:none;z-index:2}.box:after{border-width:0 1px 1px 0;top:auto;left:auto;bottom:-1px;right:-1px}
+.hd{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-bottom:1px solid var(--l);font:400 13px var(--mono);color:var(--s)}.hd b{margin-left:auto;font-weight:600;color:var(--ink);white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr}.two div{padding:8px 10px;font:400 11px/16px var(--mono);color:var(--m)}.two div:nth-child(even){border-left:1px solid var(--l)}.two div:nth-child(n+3){border-top:1px solid var(--l)}.two b{display:block;font:500 20px/26px var(--mono);color:var(--ink)}
+.box canvas{display:block;width:348px;border-top:1px solid #231a18;touch-action:pan-y;cursor:crosshair}
+.nt{padding:8px 10px;border-top:1px solid #231a18;font:400 11px/16px var(--mono);color:var(--m)}.nt b{font-weight:500;color:var(--ink)}
+/* lifts */
+.gp{padding:10px 10px 4px;font:400 11px/16px var(--mono);color:var(--m)}.gp:not(:first-of-type){border-top:1px solid var(--l)}
+.lf{border-top:1px solid #1b1311}.gp+.lf{border-top:0}.lf>button,.th{width:100%;height:44px;display:grid;grid-template-columns:1fr 50px 50px 38px 50px;gap:5px;align-items:center;padding:0 10px;text-align:left;font:400 13px var(--mono);color:var(--ink)}.lf>button:hover{background:#ffffff08}.lf>button[aria-expanded=true]{background:#2a110d;box-shadow:inset 0 -2px var(--r)}
+.lf span{line-height:16px;overflow-wrap:anywhere}.lf>button{height:auto;min-height:44px;padding-block:6px}.lf.nx>button{color:var(--m)}.lf.nx b{color:#5d5653}.lf small{text-align:right;font-size:13px;color:var(--s);white-space:nowrap}.lf .st{color:var(--r)}.lf .no{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#5d5653}.lf svg{display:block;width:50px;height:20px}.lf b{font-weight:400;font-size:11px;text-align:right;color:var(--s);font-variant-numeric:tabular-nums}.th{height:24px;align-items:end;padding:0 10px;font:400 9px var(--mono);color:var(--m);letter-spacing:.08em}.th :nth-child(n+2){text-align:right}.vb{padding:6px 10px 10px;font:400 11px/17px var(--mono);color:var(--m);white-space:pre;text-transform:uppercase}.vb b{font-weight:400;color:var(--r)}.vb i{font-style:normal;color:#3a2d2a}
+.rd{display:flex;justify-content:space-between;align-items:center;min-height:32px;padding:0 10px;font:400 11px/16px var(--mono);color:var(--m)}.rd b{font-weight:500;color:var(--ink)}
+/* records */
+table{border-collapse:collapse;width:100%;font:400 13px var(--mono);color:var(--ink)}td{height:34px;padding:0;border-bottom:1px solid #231a18}tr:last-child td{border:0}td:first-child{width:72px;padding-left:10px;font-size:11px;color:var(--m)}#fd td:first-child{width:auto;font-size:13px;color:var(--ink)}#fd td:last-child{font-weight:400;color:var(--s)}#fd .src{padding:8px 10px;border-top:1px solid #231a18;font:400 11px/16px var(--mono);color:var(--m)}td:last-child{padding-right:10px;text-align:right;font-weight:500;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.empty{padding:20px 10px;text-align:center;font:400 13px/20px var(--mono);color:var(--m)}
+</style></head><body><div id="all">
+<main class="ph" data-sound="0" data-page="Progress"><div class="scr"><div class="in"><div id="art" aria-hidden="true"></div>
+<div class="top">Atlas<span id="dt"></span></div>
+<div class="tt"><h1>Your <em>Progress</em></h1></div>
+<section class="box" id="wt" aria-label="Weight"></section>
+<section class="box" id="mo" aria-label="This month"></section>
+<section class="box" id="vw" aria-label="Sets this week"></section> <section class="box" id="ls" aria-label="Lifts"></section>
+<section class="box" id="rc" aria-label="Newest records"></section>
+<section class="box" id="fd" aria-label="Foods that help"><div class="hd"><span>Foods that help</span><b>calories</b><button class="tq" aria-label="Tips" aria-expanded="false">?</button></div><table><thead class="sr"><tr><th scope="col">Food</th><th scope="col">Calories</th></tr></thead><tr><td>Banana, peanut butter, milk smoothie</td><td>~450</td></tr><tr><td>Bagel with cream cheese</td><td>~400</td></tr><tr><td>Peanut butter sandwich</td><td>~350</td></tr><tr><td>Rice, 1 cup cooked</td><td>~200</td></tr><tr><td>Trail mix, 1/4 cup</td><td>~175</td></tr><tr><td>Whole milk, 1 glass</td><td>~150</td></tr></table><p class="src tip">Rough numbers; sizes vary. Add one to a normal day.</p></section>
+</div></div><nav aria-label="Main"></nav></main>
+<aside><h2>Progress</h2><p>Your weight toward your goal on top, then this month, every lift in your plan with a tiny line, and your newest records. Tap a lift to open its chart; drag along it to read each workout.</p>
+<p>Add ?sample to the address to see made-up history. Sample history is never saved.</p>
+<fieldset><legend>Tap sound</legend><div class="o two-up" data-k="sound"><button>Thock, like a keyboard</button><button>Tick, like a watch</button><button>Drop, like water</button><button>Sound off</button></div></fieldset></aside></div>
+<script type="module">
+import * as H from './sample.js'; import { LIFTS, SHORT, MUSCLE } from './data.js'; import { readBackup, tally } from './rules.js'; import { $, $$, P, still, fmt, clamp, ease, ctx, snd } from './ui.js';
+import { fresh, openDB, iso, day, history, stuck, fromSample, weightStats, month, records, liftTrend, change, setsText, thisWeek } from './train.js';
+// Reads your saved log and weigh-ins; this screen saves nothing. ?sample shows made-up history.
+const DB = openDB(), demo = P.has('sample'), NOW = new Date();
+if (demo) { DB.goal = 160; DB.log = fromSample(H.LOG); DB.weigh = H.weight.map((lb, w) => ({ date: iso(new Date(H.TODAY - (H.WEEKS - w) * 7 * H.DAY)), lb })); }
+const esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), nm = id => SHORT[id] || LIFTS[id].n, md = s => day(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), r1 = v => Math.round(v * 10) / 10 || 0, sg = (v, u) => `${v > 0 ? '+' : ''}${v} ${u}`;
+$('#dt').textContent = NOW.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '');
+const fonts = l => Promise.race([Promise.all(l.map(f => document.fonts.load(f, '120 lb'))), new Promise(r => setTimeout(r, 1500))]); // shortcut: 1.5 s cap, self-host fonts in the real build
+
+// A line chart that draws in from the left and reads out the point under your finger. The line is the one red thing; the goal is dashed.
+// pts: [{ date, v, lab (text on the dot), say (readout) }]
+const chart = (cv, W, CH, pts, { goal, read }) => { const x = ctx(cv, W, CH), L = 40, R = W - 16, T0 = 26, B = CH - 28, n = pts.length;
+  const vs = pts.map(p => p.v).concat(goal ?? []), lo0 = Math.min(...vs), hi0 = Math.max(...vs), pad = Math.max(1, (hi0 - lo0) * .12), lo = lo0 - pad, hi = hi0 + pad, st = [.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100].find(s => (hi - lo) / s <= 4) || 200;
+  const X = i => n > 1 ? L + i / (n - 1) * (R - L) : (L + R) / 2, Y = v => B - (v - lo) / (hi - lo) * (B - T0), every = n > 1 ? Math.ceil(18 / ((R - L) / (n - 1))) : 1;
+  const T = (s, a, b, col = '#a59d98', al = 'left') => { x.font = '400 11px "IBM Plex Mono"'; x.fillStyle = col; x.textAlign = al; x.fillText(s, a, b); }, dots = (a, b, c) => { x.fillStyle = c; for (let i = a; i <= R; i += 4) x.fillRect(i - .5, b - .5, 1, 1); };
+  let touch = null, k0 = performance.now(), on = -1;
+  const draw = k => { x.clearRect(0, 0, W, CH);
+    for (let v = Math.ceil(lo / st) * st; v <= hi; v += st) { dots(L, Y(v), '#ffffff2a'); T(fmt(v), L - 8, Y(v) + 4, undefined, 'right'); }
+    if (n) { T(md(pts[0].date), L, CH - 9, undefined, n > 1 ? 'left' : 'center'); if (n > 1) T(md(pts[n - 1].date), R, CH - 9, undefined, 'right'); } else T('Nothing yet', (L + R) / 2, (T0 + B) / 2, undefined, 'center');
+    if (goal != null) { x.strokeStyle = '#c9b9b2'; x.lineWidth = 1; x.setLineDash([4, 4]); x.beginPath(); x.moveTo(L, Y(goal)); x.lineTo(R, Y(goal)); x.stroke(); x.setLineDash([]); T(`${goal} goal`, R, Y(goal) - 6, '#c9b9b2', 'right'); }
+    x.save(); x.beginPath(); x.rect(0, 0, L + (W - L) * k, CH); x.clip(); x.lineJoin = 'round';
+    for (const [w, c] of [[7, 'rgba(255,90,67,.14)'], [1.6, '#ff5a43']]) { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); pts.forEach((p, i) => x.lineTo(X(i), Y(p.v))); x.stroke(); }
+    pts.forEach((p, i) => { const a = X(i), b = Y(p.v); x.fillStyle = i === n - 1 ? '#fff' : '#090605'; x.strokeStyle = '#ffd9cf'; x.lineWidth = 1.2; x.fillRect(a - 2.5, b - 2.5, 5, 5); x.strokeRect(a - 2.5, b - 2.5, 5, 5); if (p.lab !== '' && (n - 1 - i) % every === 0) T(p.lab, a, b - 8, '#c9b9b2', 'center'); });
+    x.restore();
+    if (on >= 0) { const a = X(on), b = Y(pts[on].v); x.strokeStyle = '#fff'; x.lineWidth = 1; x.beginPath(); x.moveTo(a, 10); x.lineTo(a, B + 4); x.stroke(); x.fillStyle = '#fff'; x.fillRect(a - 4, b - 4, 8, 8); } };
+  const run = () => { const k = still ? 1 : clamp((performance.now() - k0) / 900); draw(ease(k)); if (k < 1) requestAnimationFrame(run); }; run();
+  cv.onpointerdown = cv.onpointermove = e => { if (!n) return; const b = cv.getBoundingClientRect(), i = n > 1 ? clamp(Math.round(((e.clientX - b.left) / b.width * W - L) / (R - L) * (n - 1)), 0, n - 1) : 0; if (i === on) return; on = i; if (navigator.userActivation?.hasBeenActive) snd('scrub'); read(pts[i].say); k0 = -1e6; draw(1); };
+  cv.onpointerleave = cv.onpointercancel = () => { if (on < 0) return; on = -1; read(null); draw(1); }; };
+
+// Tiny trend line for a lift row, same look as Today's
+const spark = (v, w = 66, h = 20) => { if (v.length < 2) return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><rect x="${w / 2 - 1.7}" y="${h / 2 - 1.7}" width="3.4" height="3.4" fill="#ffd9cf"/></svg>`; const lo = Math.min(...v), hi = Math.max(...v), X = i => 1 + i / (v.length - 1) * (w - 5), Y = q => h - 3 - (q - lo) / (hi - lo || 1) * (h - 6); let d = ''; for (let i = 0; i < w - 4; i += 2.6) { const f = i / (w - 5) * (v.length - 1), j = Math.min(v.length - 2, f | 0), t = Y(v[j] + (v[j + 1] - v[j]) * (f - j)); for (let y = t + 2; y < h; y += 2.6) d += `M${(1 + i).toFixed(1)} ${y.toFixed(1)}h1`; } return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}" stroke="#ff5a43" stroke-opacity=".3"/><polyline points="${v.map((q, i) => X(i).toFixed(1) + ',' + Y(q).toFixed(1)).join(' ')}" fill="none" stroke="#ff7a66" stroke-width=".8"/><rect x="${X(v.length - 1) - 1.5}" y="${Y(v.at(-1)) - 1.5}" width="3.4" height="3.4" fill="#ffd9cf"/></svg>`; };
+
+// 1. Weight toward your goal: now, the gap, lb per week, a line with the dashed goal, and the goal date after 3 weigh-ins
+const weight = () => { const G = DB.goal, s = weightStats(DB.weigh, NOW, G), wl = DB.weigh.filter(p => p.date <= iso(NOW)).sort((a, b) => a.date < b.date ? -1 : 1), head = `${s.now ?? '–'} lb`;
+  const note = !wl.length ? 'Weigh in on Today to start your line.' : !G ? 'Set your goal at your next weigh-in on Today.' : s.dateGoal ? `At this pace: <b>${G} by ${s.dateGoal.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</b>` : wl.length < 3 ? `After 3 weigh-ins this shows when you reach ${G}. ${wl.length} so far.` : s.flat ? '' : 'Your line is not going up yet.';
+  $('#wt').innerHTML = `<div class="hd"><span>Weight</span><b id="wv">${head}</b></div><div class="two"><div>To ${G ?? 'goal'}<b>${s.gap === null ? '–' : `${r1(s.gap)} lb`}</b></div><div>Per week<b>${s.perWeek === null ? '–' : sg(r1(s.perWeek), 'lb')}</b></div></div><canvas id="wc" role="img" aria-label="Weight ${head}${s.gap === null ? '' : `, ${r1(s.gap)} pounds to ${G}`}.${wl.length ? ` ${wl.length} weigh-ins.` : ''}"></canvas>${note ? `<p class="nt">${note}</p>` : ''}${s.flat ? '<p class="nt">No gain for 2 weeks. Eat one more meal a day, like a peanut butter sandwich and a glass of milk.</p>' : ''}`;
+  chart($('#wc'), 348, 160, wl.map(p => ({ date: p.date, v: p.lb, lab: '', say: `${md(p.date)}: ${p.lb} lb` })), { goal: G, read: t => $('#wv').textContent = t || head }); };
+
+// 2. This month: workouts done of planned, weight change, records, streak
+const weekBox = () => { const plan = tally(DB.plan), done = tally(thisWeek(DB.log, NOW).map(w => ({ day: w.date, lifts: w.lifts.filter(l => LIFTS[l.id]).map(l => ({ id: l.id, sets: l.sets.filter(Boolean).length })) }))), ms = Object.keys(plan).sort((a, b) => plan[b].frac - plan[a].frac).slice(0, 10);
+  $('#vw').innerHTML = `<div class="hd"><span>Sets this week</span><b>done / plan</b></div><div class="vb">${ms.map(m => { const n = done[m]?.frac || 0, pl = plan[m].frac, k = Math.round(Math.min(1, n / pl) * 14); return `${(MUSCLE[m] || m).padEnd(12).slice(0, 12)} <b>${'#'.repeat(k)}</b><i>${'.'.repeat(14 - k)}</i> ${`${n}/${pl}`.padStart(9)}`; }).join('\n')}</div>`; };
+const monthBox = () => { const m = month(DB.log, DB.weigh, DB.plan, NOW);
+  $('#mo').innerHTML = `<div class="hd"><span>This month</span><b>${NOW.toLocaleDateString('en-US', { month: 'long' })}</b></div><div class="two"><div>Workouts<b>${m.done} of ${m.planned}</b></div><div>Weight<b>${m.weightChange === null ? '–' : sg(m.weightChange, 'lb')}</b></div><div>Records<b>${m.records}</b></div><div>Streak<b>${m.streak} week${m.streak === 1 ? '' : 's'}</b></div></div>`; };
+
+// 3. Every lift in plan order, each with a tiny line and its change. Tap one to open its chart in place.
+let open = null;
+const lifts = () => { const seen = new Set(), groups = DB.plan.map(d => [d.name, d.lifts.map(l => l.id).filter(id => LIFTS[id] && !seen.has(id) && seen.add(id))]).filter(g => g[1].length);
+  const more = [...new Set(DB.log.flatMap(w => w.lifts.map(l => l.id)))].filter(id => LIFTS[id] && !seen.has(id) && history(DB.log, id).length); if (more.length) groups.push(['Not in your plan now', more]); // a lift swapped out still shows if it has history
+  $('#ls').innerHTML = `<div class="hd"><span>Lifts</span><b>${seen.size + more.length}</b></div><p class="th" aria-hidden="true"><span>LIFT</span><span>BEST</span><span>LAST</span><span>CHG</span><span>TREND</span></p>` + groups.map(([g, ids]) => `<p class="gp">${esc(g)}</p>` + ids.map(row).join('')).join('');
+  $$('.lf>button').forEach(b => b.onclick = () => { const id = b.dataset.id, y = b.getBoundingClientRect().top; open = open === id ? null : id; lifts(); const n = $(`.lf>button[data-id="${id}"]`); $('.scr').scrollTop += n.getBoundingClientRect().top - y; n.focus({ preventScroll: true }); }); // the row you tapped stays under your finger when another one closes
+  if (open && $('#lc')) { const id = open, bw = !LIFTS[id].step, h = history(DB.log, id), def = $('#lr').innerHTML;
+    chart($('#lc'), 348, 190, liftTrend(DB.log, id).map((p, i) => ({ date: p.date, v: bw ? p.r : p.w, lab: String(p.r), say: `<span>${md(p.date)}</span><b>${setsText(h[i].sets, bw)}</b>` })), { read: t => $('#lr').innerHTML = t || def }); } };
+const row = id => { const t = liftTrend(DB.log, id), bw = !LIFTS[id].step, c = change(DB.log, id) ?? 0, on = open === id;
+  const ch = !t.length ? '<small class="no">not yet</small>' : stuck(DB.log, id) ? '<small class="st">stuck</small>' : `<small>${sg(c, '').trim()}</small>`;
+  return `<div class="lf${t.length ? '' : ' nx'}"><button data-id="${id}" aria-expanded="${on}"><span title="${esc(LIFTS[id].n)}">${esc(nm(id))}</span>${t.length ? (q => `<b>${q(t.reduce((a, p) => (bw ? p.r > a.r : p.w > a.w || (p.w === a.w && p.r > a.r)) ? p : a))}</b><b>${q(t.at(-1))}</b>`)(p => bw ? `${p.r}` : `${p.w}x${p.r}`) : '<b>–</b><b>–</b>'}${ch}${t.length ? spark(t.map(p => bw ? p.r : p.w), 50) : '<i></i>'}</button>`
+    + (on ? (t.length ? `<canvas id="lc" role="img" aria-label="${esc(LIFTS[id].n)}: ${t.length} workouts, from ${bw ? `${t[0].r} to ${t.at(-1).r} reps` : `${t[0].w} to ${t.at(-1).w} pounds`}."></canvas><p class="rd" id="lr"><span>${bw ? 'Line: most reps each workout' : 'Line: best weight. Dots: reps'}</span><span>drag to read</span></p>` : '<p class="rd">No sets yet. Log this lift once and its line starts here.</p>') : '') + '</div>'; };
+
+// 4. Newest 5 records: heavier than ever, or more reps at your heaviest weight
+const recs = () => { const all = records(DB.log), top = all.slice(-5).reverse();
+  $('#rc').innerHTML = `<div class="hd"><span>Newest records</span><b>${all.length} total</b></div>` + (top.length ? `<table><thead class="sr"><tr><th scope="col">Date</th><th scope="col">Lift</th><th scope="col">Set</th></tr></thead>${top.map(r => `<tr><td>${md(r.date)}</td><td>${esc(nm(r.id))}</td><td>${r.w ? `${r.w} lb x ${r.r}` : `${r.r} reps`}</td></tr>`).join('')}</table>` : '<p class="empty">No records yet.<br>Beat last time and it shows here.</p>'); };
+
+monthBox(); weekBox(); recs(); await fonts(['400 11px "IBM Plex Mono"', '500 20px "IBM Plex Mono"']); weight(); lifts(); window.ready = 1; window.G = { DB, open: id => { open = id; lifts(); } };
+</script></body></html>

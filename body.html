@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#060404"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Atlas"><title>Atlas: Body</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@600&display=swap" rel="stylesheet"><link href="https://api.fontshare.com/v2/css?f[]=sentient@401&display=swap" rel="stylesheet">
+<link href="ui.css" rel="stylesheet">
+<style>
+.scr{inset:0 0 72px;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}.scr::-webkit-scrollbar{display:none}.in{position:relative;padding:0 20px 28px}
+#art{position:absolute;left:0;right:0;top:40px;height:520px;background:url(art/heaven.webp) 50% 40%/cover;opacity:.12;-webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent);pointer-events:none}
+.top{position:relative;height:52px;display:flex;justify-content:space-between;align-items:center;font:500 13px var(--mono);z-index:1}.top span{color:var(--s);font-weight:400}
+.tt{position:relative;display:flex;justify-content:space-between;align-items:flex-end;margin:28px 0 0;z-index:1;pointer-events:none}h1{font:600 50px/50px Switzer,sans-serif;letter-spacing:-.04em;word-spacing:.07em;white-space:nowrap}h1 em{font-family:Sentient;font-weight:400;font-style:italic;color:var(--r);letter-spacing:-.02em;line-height:0}
+#sum{font:400 11px/16px var(--mono);color:var(--m);text-align:right}#sum b{font-weight:500;color:var(--ink)}
+.hero{position:relative;margin:0 -20px;height:450px}#fig{display:block;width:390px;height:450px;opacity:0;transition:opacity .6s cubic-bezier(.2,.9,.3,1)}#fig.in{opacity:1}
+#fig path{stroke:#050303;stroke-width:1.2;transition:fill .25s}#fig .p{fill:#6f6866}#fig .m{fill:#e9e3df}#fig .t{cursor:pointer}#fig .t:hover{fill:#fffaf7}#fig .ok{fill:var(--r)}#fig .ok:hover{fill:#ff7a66}#fig .on{fill:#fff;stroke:var(--r);stroke-width:4}#fig .ok.on{fill:#ff8a73;stroke:#fff}#fig .hot{animation:hot 2.6s cubic-bezier(.2,.9,.3,1)}@keyframes hot{0%,35%{fill:#ffe0d6}}
+.vw{position:absolute;top:8px;font:400 11px/16px var(--mono);color:var(--m)}
+#hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:400 11px/16px var(--mono);color:var(--m);pointer-events:none}#tag{position:absolute;pointer-events:none;font:500 11px/16px var(--mono);padding:0 5px;background:var(--bg);border:1px solid #8d4b3f;color:var(--ink);white-space:nowrap;transform:translate(-50%,-130%);opacity:0;transition:opacity .15s}#tag.on{opacity:1}#tag.done{background:var(--r);border-color:var(--r);color:#140504}
+.box{position:relative;border:1px solid var(--l);background:#090605;margin-top:12px}.box:before,.box:after{content:"";position:absolute;width:9px;height:9px;border:solid var(--r);border-width:1px 0 0 1px;top:-1px;left:-1px;pointer-events:none;z-index:2}.box:after{border-width:0 1px 1px 0;top:auto;left:auto;bottom:-1px;right:-1px}
+.hd{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-bottom:1px solid var(--l);font:400 13px var(--mono);color:var(--s)}.hd b{margin-left:auto;font-weight:600;color:var(--ink);white-space:nowrap}
+/* panel under the body */
+#pn{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s cubic-bezier(.2,.9,.3,1),visibility .3s;margin-top:0}#pn.on{grid-template-rows:1fr;visibility:visible}#pn>div{overflow:hidden;min-height:0}
+#pn .box{margin-top:0}#pn .hd{height:44px;padding-right:0}#pn .hd span{color:var(--ink);font-weight:500}#pn .hd b{margin-left:auto}#pn .hd button{width:44px;height:44px;display:grid;place-items:center;color:var(--s)}#pn .hd button:hover{color:var(--ink)}#pn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
+.st{display:grid;grid-template-columns:1fr 1fr 1fr}.st div{padding:8px 10px;font:400 11px/16px var(--mono);color:var(--m)}.st div+div{border-left:1px solid var(--l)}.st b{display:block;font:500 20px/26px var(--mono);color:var(--ink)}.st b.r{color:var(--r)}
+.lf{border-top:1px solid var(--l)}.lf p{display:flex;justify-content:space-between;align-items:center;min-height:34px;padding:0 10px;border-top:1px solid #1b1311;font:400 13px var(--mono);color:var(--ink)}.lf p:first-child{border-top:0}.lf small{font-size:11px;color:var(--m);white-space:nowrap;margin-left:8px}.lf .h{color:var(--s)}
+/* muscle list */
+#ml button{width:100%;height:44px;display:grid;grid-template-columns:14px 1fr 72px 50px 28px;gap:6px;align-items:center;padding:0 10px;border-top:1px solid #1b1311;text-align:left;font:400 12px var(--mono);text-transform:uppercase;color:var(--ink);transition:background-color .12s}#ml button:first-child{border-top:0}#ml button:hover{background:#ffffff08}#ml button[aria-pressed=true]{background:#2a110d;box-shadow:inset 0 -2px var(--r)}
+#ml s{width:10px;height:10px;background:#5d5653;text-decoration:none}#ml .ok s{background:var(--r)}#ml .n{font-size:11px;color:var(--m);text-align:right;white-space:nowrap}#ml .ok .n{color:var(--s)}#ml .bar{font-size:11px;color:#3a2d2a;letter-spacing:-.5px;white-space:nowrap}#ml .bar b{font-weight:400;color:var(--r)}#ml .ld{font-size:11px;color:var(--m);text-align:right}#mh{display:grid;grid-template-columns:14px 1fr 72px 50px 28px;gap:6px;padding:4px 10px 0;font:400 9px var(--mono);color:var(--m);letter-spacing:.08em}#mh span:nth-child(n+4){text-align:right}
+.bar{display:flex;gap:2px;height:8px}.bar i{flex:1;background:#2b1a16}.bar i.x{background:#86615a}.ok .bar i.x{background:var(--r)}
+.key2{display:flex;flex-wrap:wrap;gap:2px 14px;align-content:center;min-height:44px;padding:0 10px;border-top:1px solid #231a18;font:400 11px/16px var(--mono);color:var(--m)}.key2 span{display:inline-flex;align-items:center;gap:6px}.key2 s{display:inline-block;width:10px;height:10px;flex:none;text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){#pn,#tag{transition-duration:.01s}}
+</style></head><body><div id="all">
+<main class="ph" data-sound="0" data-page="Body"><div class="scr"><div class="in"><div id="art" aria-hidden="true"></div>
+<div class="top">Atlas<span id="dt"></span></div>
+<div class="tt"><h1>Your <em>Body</em></h1><div id="sum" aria-live="polite"></div></div>
+<div class="hero"><svg id="fig" role="img" aria-label="Your muscles, front and back. Use the muscle list below to pick a muscle."></svg><span class="vw" style="left:92px">Front</span><span class="vw" style="right:92px">Back</span><div id="tag" aria-hidden="true"></div><div id="hint"></div></div>
+<div id="pn" aria-live="polite"><div><section class="box" aria-label="Picked muscle"><div class="hd"><span id="pt"></span><b id="pb"></b><button id="px" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></button></div><div class="st" id="ps"></div><div class="lf" id="pl"></div></section></div></div>
+<section class="box" aria-label="Sets per muscle this week"><div class="hd"><span>This week</span><b id="wb"></b><button class="tq" aria-label="Tips" aria-expanded="false">?</button></div><p id="mh" aria-hidden="true"><span></span><span>MUSCLE</span><span>WEEK</span><span>SETS</span><span>LAST</span></p><div id="ml"></div>
+<div class="key2 tip"><span><s style="background:var(--r)"></s>Done for the week</span><span><s style="background:#5d5653"></s>Still needs sets</span><span>Helper lifts count half</span></div></section>
+</div></div><nav aria-label="Main"></nav></main>
+<aside><h2>Body</h2><p>Front on the left, back on the right. Tap a muscle, or a row in the list, to see its sets. A muscle turns red once it has all its planned sets this week.</p>
+<fieldset><legend>Preview: how far into the week</legend><div class="o two-up" data-k="wk"><button>After Wednesday</button><button>Week done</button><button>Monday morning</button><button>After Tuesday</button></div></fieldset>
+<p style="margin-top:8px">The phone's date is a Monday, so this replays last week's sample workouts as this week.</p>
+<fieldset><legend>Tap sound</legend><div class="o two-up" data-k="sound"><button>Thock, like a keyboard</button><button>Tick, like a watch</button><button>Drop, like water</button><button>Sound off</button></div></fieldset></aside></div>
+<script type="module">
+import * as H from './sample.js'; import { LIFTS, PLAN, MUSCLE, load } from './data.js'; import { readBackup, DAYS } from './rules.js'; import { fresh, openDB, thisWeek } from './train.js'; import { $, $$, P, ph, still, dpr, fmt, clamp, snd } from './ui.js';
+import { FRONT, BACK as BACKS } from './body2d.js';
+const S = openDB(), REAL = S.log.length > 0, NOW = REAL ? new Date() : H.TODAY;
+$('#dt').textContent = NOW.toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }).replace(/[.,]/g, '');
+
+// The week: planned sets come from your saved plan, done sets from the workouts logged so far
+// Before anything is logged, the sample week stands in (the preview buttons pick how far through it); after that, only your real workouts count
+const asSample = ws => ws.map(w => ({ name: w.name, day: DAYS[(new Date(w.date + 'T12:00').getDay() + 6) % 7], muscles: load(w.lifts.map(l => ({ id: l.id })), w.lifts.map(l => l.sets.filter(Boolean).length)), lifts: w.lifts.map(l => ({ id: l.id, reps: l.sets.filter(Boolean).map(x => x.r) })) }));
+const WEEK = REAL ? asSample(thisWeek(S.log, NOW)) : H.LOG.filter(s => s.week === H.WEEKS - 1);
+const plan = load(S.plan.flatMap(d => d.lifts)), KEYS = Object.keys(MUSCLE).filter(m => plan[m]);
+const BACK = new Set(['lats', 'upperBack', 'delts_rear', 'triceps', 'hamstrings', 'glutes', 'calves']);
+let done = {}, sessions = [], pick = null;
+const week = () => { sessions = REAL ? WEEK : WEEK.slice(0, [3, WEEK.length, 0, 2][+ph.dataset.wk || 0]); done = load(sessions.flatMap(s => s.lifts.map(l => ({ id: l.id })) ), sessions.flatMap(s => s.lifts.map(l => l.reps.length))); };
+const got = m => done[m] || 0, full = m => got(m) >= plan[m], n1 = v => (Math.round(v * 2) / 2).toString();
+
+// Muscle list: what still needs sets first, then what is done
+const list = () => { const order = [...KEYS].sort((a, b) => full(a) - full(b) || (plan[b] - got(b)) - (plan[a] - got(a)));
+  $('#ml').innerHTML = order.map(m => { const k = Math.min(1, got(m) / plan[m]); return `<button class="${full(m) ? 'ok' : ''}" data-m="${m}" aria-pressed="${pick === m}" aria-label="${MUSCLE[m]}, ${n1(got(m))} of ${n1(plan[m])} sets${full(m) ? ', done' : ''}"><s></s><span>${MUSCLE[m]}</span><span class="bar" aria-hidden="true"><b>${'#'.repeat(Math.round(k * 10))}</b>${'.'.repeat(10 - Math.round(k * 10))}</span><span class="n">${n1(got(m))}/${n1(plan[m])}</span><span class="ld">${[...sessions].reverse().find(s => s.muscles[m])?.day || '–'}</span></button>`; }).join('');
+  const ok = KEYS.filter(full).length, days = sessions.map(s => s.day); $('#sum').innerHTML = `<b>${ok}</b> of <b>${KEYS.length}</b> muscles<br>done this week`;
+  $('#wb').textContent = days.length ? `${days.length} of ${S.plan.length} workouts` : 'no workouts yet'; };
+$('#ml').onclick = e => { const b = e.target.closest('button'); if (b) choose(b.dataset.m === pick ? null : b.dataset.m, true); };
+
+// Panel under the body: the numbers, then every lift in your plan that trains it
+const panel = () => { $('#pn').classList.toggle('on', !!pick); if (!pick) return; const m = pick, need = Math.max(0, plan[m] - got(m)), last = [...sessions].reverse().find(s => s.muscles[m]);
+  $('#pt').textContent = MUSCLE[m]; $('#pb').textContent = full(m) ? 'done' : `${n1(need)} to go`; $('#pb').style.color = full(m) ? 'var(--r)' : '';
+  $('#ps').innerHTML = `<div>Done<b class="${full(m) ? 'r' : ''}">${n1(got(m))}</b></div><div>Planned<b>${n1(plan[m])}</b></div><div>Last trained<b>${last ? last.day : 'not yet'}</b></div>`;
+  const rows = S.plan.flatMap(d => d.lifts.filter(l => LIFTS[l.id].p.includes(m) || LIFTS[l.id].s.includes(m)).map(l => ({ d: d.day, l, h: !LIFTS[l.id].p.includes(m) })));
+  $('#pl').innerHTML = rows.map(({ d, l, h }) => `<p class="${h ? 'h' : ''}">${LIFTS[l.id].n}<small>${d}, ${l.sets} sets${h ? ', counts half' : ''}</small></p>`).join(''); };
+$('#px').onclick = () => choose(null);
+
+// The body in 2D, front and back side by side: every muscle is its own shape (body2d.js). Done muscles turn red; head, hands and feet stay plain.
+const NS = 'http://www.w3.org/2000/svg', PLAIN = new Set(['head', 'hair', 'neck', 'hands', 'feet', 'ankles', 'knees']), FILLER = new Set(['obliques', 'tibialis', 'lower-back']);
+const MAP = { chest: 'chest', abs: 'abs', biceps: 'biceps', triceps: 'triceps', forearm: 'forearms', quadriceps: 'quads', adductors: 'adductors', calves: 'calves', gluteal: 'glutes', hamstring: 'hamstrings', trapezius: 'upperBack', 'upper-back': 'upperBack' };
+// The front shoulder shape stands for front and side delts together: red once both are done
+const FS = ['delts_front', 'delts_side'], isDone = g => g === 'fs' ? FS.every(full) : full(g), has = (g, m) => g === m || (g === 'fs' && FS.includes(m));
+let shapes = [];
+const paint = () => { for (const { el, g } of shapes) { if (!g || g === 'x') continue; el.classList.toggle('ok', KEYS.includes(g) || g === 'fs' ? isDone(g) : false); el.classList.toggle('on', !!pick && has(g, pick)); } tag(); };
+const choose = (m, fromList) => { pick = m; if (m) snd('tick'); list(); panel(); paint(); if (fromList && m) $(`#ml [data-m="${m}"]`)?.focus({ preventScroll: true }); };
+const where = m => { const els = shapes.filter(x => x.g && has(x.g, m)).map(x => x.el); if (!els.length) return null; const h = $('.hero').getBoundingClientRect(), r = els.map(e => e.getBoundingClientRect()), x0 = Math.min(...r.map(q => q.left)), x1 = Math.max(...r.map(q => q.right)), y0 = Math.min(...r.map(q => q.top)), y1 = Math.max(...r.map(q => q.bottom)); return [(x0 + x1) / 2 - h.left, (y0 + y1) / 2 - h.top]; };
+const tag = () => { const t = $('#tag'), p = pick && where(pick); t.classList.toggle('on', !!p); if (!p) return; t.style.left = p[0] + 'px'; t.style.top = p[1] + 'px'; t.textContent = `${MUSCLE[pick]} ${n1(got(pick))}/${n1(plan[pick])}`; };
+async function body() {
+  const svg = $('#fig'), views = [[FRONT, true], [BACKS, false]].map(([list, front]) => { const gr = document.createElementNS(NS, 'g');
+    // The back's upper-back shape has three parts a side: the tallest one is the lats
+    const ub = {}; for (const [n, sd, k, d] of list) { const el = document.createElementNS(NS, 'path'); el.setAttribute('d', d); gr.append(el); if (n === 'upper-back') (ub[sd] ||= []).push(el);
+      const g = PLAIN.has(n) ? '' : FILLER.has(n) ? 'x' : n === 'deltoids' ? (front ? 'fs' : 'delts_rear') : MAP[n] || 'x'; shapes.push({ el, g, n }); }
+    svg.append(gr); for (const parts of Object.values(ub)) { const tall = parts.reduce((a, b) => b.getBBox().height > a.getBBox().height ? b : a); shapes.find(x => x.el === tall).g = 'lats'; }
+    return gr; });
+  for (const x of shapes) x.el.setAttribute('class', !x.g ? 'p' : x.g === 'x' ? 'm' : 'm t');
+  // Back view sits to the right of the front view, tops lined up
+  const [f, bk] = views.map(v => v.getBBox()), gap = 60; views[1].setAttribute('transform', `translate(${f.x + f.width + gap - bk.x} ${f.y - bk.y})`);
+  const w = f.width * 2 + gap, h = Math.max(f.height, bk.height), padY = 24; svg.setAttribute('viewBox', `${f.x - 10} ${f.y - padY} ${w + 20} ${h + padY + 34}`);
+  svg.onclick = e => { const x = shapes.find(s => s.el === e.target); if (!x?.g || x.g === 'x') return choose(null); const m = x.g === 'fs' ? [...FS].sort((a, b) => got(a) / plan[a] - got(b) / plan[b])[0] : x.g; choose(m === pick || (x.g === 'fs' && FS.includes(pick)) ? null : m); };
+  svg.classList.add('in'); paint();
+  // Just finished a workout: every muscle trained today flashes, then settles to red (done for the week) or white
+  if (P.has('glow') && REAL) { const w = S.log.at(-1), hit = Object.entries(load(w.lifts.map(l => ({ id: l.id, sets: l.sets.filter(Boolean).length })))).filter(([m, n]) => n > 0 && KEYS.includes(m)).map(([m]) => m), before = load(WEEK.slice(0, -1).flatMap(s => s.lifts.map(l => ({ id: l.id }))), WEEK.slice(0, -1).flatMap(s => s.lifts.map(l => l.reps.length)));
+    const gained = KEYS.filter(m => full(m) && (before[m] || 0) < plan[m]).length; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) for (const x of shapes) if (x.g && hit.some(m => has(x.g, m))) x.el.classList.add('hot');
+    $('#hint').textContent = `${w.name} saved. ${gained ? `+${gained} muscle${gained > 1 ? 's' : ''} done this week` : `${hit.length} muscles trained`}.`; }
+  window.body = { labelled: shapes.filter(x => x.g && x.g !== 'x').length, where, redraw: paint };
+}
+const all = () => { week(); list(); panel(); paint(); };
+new MutationObserver(all).observe(ph, { attributes: true, attributeFilter: ['data-wk'] });
+await Promise.race([Promise.all(['600 50px Switzer', 'italic 400 50px Sentient', '500 13px "IBM Plex Mono"'].map(f => document.fonts.load(f, 'Your Body'))), new Promise(r => setTimeout(r, 1500))]);
+all(); window.ready = 1; window.B = { choose, get pick() { return pick; }, plan, get done() { return done; } };
+body().catch(e => { $('#hint').textContent = "Couldn't draw the body. The list below still works."; window.errs.push(String(e)); });
+</script></body></html>
