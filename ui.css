@@ -18,3 +18,6 @@ body.one #all{padding:0}body.one aside{display:none}body.one .ph{outline:0}
 /* Drawn button icons and (?) tips */
 .bi{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;flex:none}.f .bi{margin-right:-2px}.tabs .bi{width:18px;height:18px}
 .tip{display:none!important}.tips .tip{display:revert!important}.tq{flex:none;width:20px;height:20px;margin-left:8px;border:1px solid var(--l);font:500 10px var(--mono);color:var(--m)}.tq[aria-expanded=true]{color:var(--ink);border-color:var(--r)}
+
+/* Real phone: the frame is the screen, no showcase padding or side notes; the menu stays above the iPhone home bar */
+@media (max-width:600px){body{background:var(--bg)}#all{display:block;padding:0}aside{display:none}.ph{width:100%;height:100vh;height:calc(100dvh - env(safe-area-inset-bottom));outline:0}}
