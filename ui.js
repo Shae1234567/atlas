@@ -1,5 +1,6 @@
 // Shared by every Atlas screen: helpers, the bottom menu, and how pressing things feels and sounds
 import { ICON } from './icons.js';
+import './sync.js'; // sends the log off the phone, if it is connected
 export const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], P = new URLSearchParams(location.search), still = matchMedia('(prefers-reduced-motion: reduce)').matches, dpr = Math.min(devicePixelRatio || 1, 3), ph = $('.ph'); window.errs = []; onerror = m => { errs.push(m); };
 if (P.has('one')) document.body.classList.add('one');
 export const fmt = n => n.toLocaleString('en-CA'), TAU = Math.PI * 2, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = k => 1 - (1 - k) ** 3, ctx = (c, w, h) => { c.width = w * dpr; c.height = h * dpr; const x = c.getContext('2d'); x.scale(dpr, dpr); return x; };

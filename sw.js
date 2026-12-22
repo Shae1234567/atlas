@@ -1,7 +1,7 @@
 // Offline: every app file is saved on the phone at install. Online, a page loads fresh (new versions show at once);
 // with no signal, or after 2.5 s of a weak one, it uses the saved copy. Fonts are kept after the first load.
-const V = 'atlas-4', FILES = ['index.html', 'today.html', 'lifts.html', 'plan.html', 'log.html', 'progress.html', 'body.html', 'features.html',
-  'ui.js', 'ui.css', 'icons.js', 'train.js', 'rules.js', 'data.js', 'body2d.js', 'sample.js',
+const V = 'atlas-5', FILES = ['index.html', 'today.html', 'lifts.html', 'plan.html', 'log.html', 'progress.html', 'body.html', 'features.html',
+  'ui.js', 'ui.css', 'icons.js', 'train.js', 'rules.js', 'data.js', 'body2d.js', 'sample.js', 'sync.js',
   'art/hero.webp', 'art/sky.webp', 'art/hercules.webp', 'art/heaven.webp', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
 const FONTS = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|api\.fontshare\.com|cdn\.fontshare\.com)\//;
 

@@ -41,7 +41,7 @@
 <fieldset><legend>Tap sound</legend><div class="o two-up" data-k="sound"><button>Thock, like a keyboard</button><button>Tick, like a watch</button><button>Drop, like water</button><button>Sound off</button></div></fieldset><p style="margin-top:28px">Every set saves on this phone as you log it. Add ?sample to the address to see made-up history.</p></aside></div>
 <script type="module">
 import * as H from './sample.js'; import { LIFTS, SHORT, MUSCLE } from './data.js'; import { figure } from './body2d.js'; import { $, $$, P, still, dpr, ph, fmt, clamp, ctx, heat, snd, go } from './ui.js';
-import { readBackup, mins, swaps } from './rules.js'; import { fresh, openDB, after, finish, target, stuck, STUCK, warmups, restAfter, upcoming, workout, last as lastOf, best as bestOf, e1, fromSample } from './train.js';
+import { readBackup, mins, swaps } from './rules.js'; import { sync } from './sync.js'; import { fresh, openDB, after, finish, target, stuck, STUCK, warmups, restAfter, upcoming, workout, last as lastOf, best as bestOf, e1, fromSample } from './train.js';
 await Promise.all(['500 36px "IBM Plex Mono"', '600 13px "IBM Plex Mono"', '600 50px Switzer', 'italic 400 50px Sentient'].map(f => document.fonts.load(f, 'Upper A')));
 
 // Your saved data and the workout: the one in progress, or the next one in your plan. ?sample shows made-up history and saves nothing.
@@ -114,7 +114,7 @@ const mmss = s => `${s / 60 | 0}:${String(s % 60 | 0).padStart(2, '0')}`, R = ct
 $('#add').onclick = () => { if (rest) { rest.end += 30000; rest.len += 30; } }; $('#skip').onclick = () => { rest = null; }; $('#back').onclick = () => go('today.html');
 // Finish: logged sets are already saved, so no "are you sure". With sets, a one-line summary; Done then opens Body with the glow.
 $('#fin').onclick = () => { if (performance.now() < lock) return; lock = performance.now() + 450; if (ended) return go('body.html', { glow: 1 }); ended = Math.max(1, Math.round((Date.now() - t0) / 60000)); rest = null; DB.cur = null;
-  if (!all().length) { save(); return go('today.html'); } W.min = ended; DB.log.push(W); save(); const f = finish(DB.log, W), pl1 = (n, w) => n === 1 ? w : `${w}s`;
+  if (!all().length) { save(); return go('today.html'); } W.min = ended; DB.log.push(W); save(); if (!demo) sync(); const f = finish(DB.log, W), pl1 = (n, w) => n === 1 ? w : `${w}s`;
   $('h1').innerHTML = `${esc(W.name)} <em>done</em>`; $('#sum').hidden = $('#bar').hidden = $('.cap').hidden = $('#list').hidden = true; $('#done').hidden = false;
   $('#done').innerHTML = `<p><b>${f.sets}</b> sets · <b>${ended}</b> min · <b>${fmt(f.lb)}</b> lb</p><p>${f.first ? 'First time: these are the numbers to beat' : `<i>${f.up}</i> ${pl1(f.up, 'lift')} went up${f.recs ? `, <i>${f.recs}</i> ${pl1(f.recs, 'record')}` : ''}`}</p>`; $('.scr').scrollTo(0, 0); dock(); };
 const put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
